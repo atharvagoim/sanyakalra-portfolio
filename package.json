@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "npm run dev --workspace @portfolio/web",
+    "build": "npm run build --workspace @portfolio/web",
+    "preview": "npm run preview --workspace @portfolio/web",
+    "check": "npm run check --workspace @portfolio/content"
+  }
+}
