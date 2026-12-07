@@ -377,3 +377,34 @@ body.is-gallery main { padding: 0; }
   .gx-sections nav { grid-template-columns: minmax(0, 260px); justify-content: center; gap: 36px; }
   .gx-sections b { font-size: 20px; margin-top: 14px; }
 }
+
+/* ---- one spacing rhythm across the pages: titles start at the same height, with the same room under them ---- */
+.gx-binder, .gx-sections, .gx-film, .gx-work, .gx-campaign { padding-top: 56px; }
+.gx-binder h1, .gx-sections h1, .gx-film h1 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.1; margin: 0 0 24px; }
+.gx-work h1 { margin-bottom: 40px; }
+.gx-campaign h1 { margin-bottom: 12px; }
+.gx-campaign section { margin-top: 112px; }
+.gx-campaign section:first-of-type { margin-top: 56px; }
+/* Design: the title stays at the top and the three squares sit in the middle of what is left */
+.gx-sections { justify-content: flex-start; }
+.gx-sections nav { margin: auto; }
+/* Styling: less air above the book, and the whole book fits on one screen */
+.gx-binder .gx-shoots { margin-top: 0; }
+.gx-binder h2 { margin: 32px 0 20px; font-size: clamp(28px, 3.4vw, 40px); }
+@media (min-width: 701px) {
+  .gx-binder .gx-spread { width: min(100%, 1200px, max(640px, (100svh - 48px) * 1.446)); margin: 0 auto 40px; }
+}
+@media (max-width: 700px) {
+  .gx-binder, .gx-sections, .gx-film, .gx-work, .gx-campaign { padding-top: 68px; }
+  .gx-binder h2 { margin: 24px 0 16px; }
+  .gx-campaign section, .gx-campaign section:first-of-type { margin-top: 72px; }
+  .gx-campaign section:first-of-type { margin-top: 48px; }
+}
+/* graphic design on phones: the poster sits between the dots and the arrows instead of under them */
+@media (max-width: 700px) and (orientation: portrait) {
+  .gx-stage { padding-left: 16px; padding-right: 16px; }
+  .gx-gallery { max-width: 400px; }
+  .gx-carousel { width: calc(100% - 92px); margin: 0 auto; }
+  .gx-design .gx-arrow { right: 0; width: 40px; }
+  .gx-design .gx-box.gx-dots { left: 12px; }
+}

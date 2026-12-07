@@ -464,11 +464,14 @@ design.disciplines.filter((d) => d.video).forEach((d) => {
     html: `<div class="gx-film">
       <a class="gx-back" href="#design">Back</a>
       <h1>${esc(d.title)}</h1>
-      <video src="${esc(d.video)}" controls playsinline preload="metadata"></video>
+      <video src="${esc(d.video)}" autoplay muted controls playsinline preload="auto"></video>
       <p hidden>The video is coming soon.</p>
     </div>`,
     mount: (root) => {
       const film = root.querySelector("video");
+      // browsers only start a film by itself when it is muted; the property must be set on elements added by script
+      film.muted = true;
+      film.play().catch(() => {});
       film.addEventListener("error", () => {
         film.hidden = true;
         root.querySelector(".gx-film p").hidden = false;
