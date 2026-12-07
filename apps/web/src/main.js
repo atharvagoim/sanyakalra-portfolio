@@ -105,6 +105,26 @@ const mirrorWord = (show, w, h, cx, cy, width) => {
   </svg>`;
 };
 
+// Shares a shoot's photos over binder spreads. A page holds four portraits; a landscape counts as two.
+const album = (p) => {
+  const photos = Array.from({ length: p.count }, (_, i) => ({ n: i + 1, wide: !!p.wide?.includes(i + 1) }));
+  photos.sort((a, b) => a.wide - b.wide);
+  const cost = (x) => (x.wide ? 2 : 1);
+  let left = photos.reduce((sum, x) => sum + cost(x), 0);
+  const pages = Array.from({ length: Math.ceil(left / 8) * 2 }, () => []);
+  let next = 0;
+  pages.forEach((page, i) => {
+    const room = Math.ceil(left / (pages.length - i));
+    let used = 0;
+    while (next < photos.length && used + cost(photos[next]) <= room) {
+      used += cost(photos[next]);
+      page.push(photos[next++]);
+    }
+    left -= used;
+  });
+  return Array.from({ length: pages.length / 2 }, (_, i) => pages.slice(i * 2, i * 2 + 2));
+};
+
 const routes = {
   home: () => ({
     title: "Home",
@@ -142,27 +162,128 @@ const routes = {
   }),
 
   styling: () => {
-    // Nine pictures to a spread: four on the left page, five overlapping on the right.
-    const spreads = Math.max(1, Math.ceil(styling.photos.length / 9));
-    const slot = (i) => {
-      const src = styling.photos[i];
-      return src
-        ? `<img src="${esc(src)}" alt="Styling look ${i + 1}" loading="lazy">`
-        : `<span class="gx-empty">Photo ${i + 1}</span>`;
-    };
+    const photo = (src, alt, cls = "") => `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" tabindex="0" role="button" loading="lazy">`;
+    // Each shoot is a chapter: a name and its binder spreads.
+    const first = Math.max(1, Math.ceil(styling.photos.length / 9));
+    const chapters = [
+      {
+        title: styling.shoot,
+        about: styling.shootAbout,
+        // Nine pictures to a spread: four on the left page, five overlapping on the right.
+        spreads: Array.from({ length: first }, (_, p) => ({
+          cls: "",
+          inner: Array.from({ length: 9 }, (_, i) => {
+            const src = styling.photos[p * 9 + i];
+            return src ? photo(src, `${styling.shoot}, photo ${p * 9 + i + 1}`) : `<span class="gx-empty"></span>`;
+          }).join(""),
+        })),
+      },
+      ...(styling.projects || []).map((project) => ({
+        title: project.title,
+        about: project.about,
+        spreads: album(project).map((pages) => ({
+          cls: " gx-album",
+          inner: pages.map((page) => `<div class="gx-page n${page.length}">${page.map((x) => photo(`/styling/${project.folder}/${x.n}.jpg`, `${project.title}, photo ${x.n}`, x.wide ? "wide" : "")).join("")}</div>`).join(""),
+        })),
+      })),
+    ];
+    const label = (i) => `Chapter ${i + 1} · ${chapters[i].title}`;
     return {
       title: styling.title,
       gallery: true,
+      // One chapter is open at a time; a photo opens on its own, with the chapter named under it.
+      mount: (root) => {
+        const sections = [...root.querySelectorAll(".gx-chapter")];
+        const tabs = [...root.querySelectorAll(".gx-shoots button")];
+        const viewer = root.querySelector(".gx-viewer");
+        const large = viewer.querySelector("img");
+        const caption = viewer.querySelector("figcaption");
+        let open = 0;
+        let shots = [];
+        let at = 0;
+        const show = (i) => {
+          open = (i + chapters.length) % chapters.length;
+          sections.forEach((s, n) => (s.hidden = n !== open));
+          tabs.forEach((t, n) => (n === open ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current")));
+          // on phones the chapter list is a sideways strip: keep the open one in the middle
+          const strip = tabs[open].parentElement;
+          strip.scrollLeft = tabs[open].offsetLeft - (strip.clientWidth - tabs[open].offsetWidth) / 2;
+        };
+        const view = (i) => {
+          at = (i + shots.length) % shots.length;
+          large.src = shots[at].getAttribute("src");
+          large.alt = shots[at].alt;
+          caption.innerHTML = `<b>${esc(label(open))}</b><span>Photo ${at + 1} of ${shots.length}</span>`;
+        };
+        const preview = (img) => {
+          shots = [...sections[open].querySelectorAll(".gx-spread img")];
+          view(shots.indexOf(img));
+          viewer.showModal();
+        };
+        const click = (e) => {
+          const tab = e.target.closest("button[data-chapter]");
+          if (tab) {
+            show(Number(tab.dataset.chapter));
+            if (!tab.closest(".gx-shoots")) root.querySelector(".gx-shoots").scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+          const img = e.target.closest(".gx-spread img");
+          if (img) return preview(img);
+          const step = e.target.closest("button[data-view]");
+          if (step) return view(at + Number(step.dataset.view));
+          // a click beside the photo closes the preview
+          if (e.target === viewer || e.target.matches(".gx-viewer figure")) viewer.close();
+        };
+        const key = (e) => {
+          if (viewer.open && e.key === "ArrowRight") view(at + 1);
+          else if (viewer.open && e.key === "ArrowLeft") view(at - 1);
+          else if (!viewer.open && (e.key === "Enter" || e.key === " ") && e.target.matches?.(".gx-spread img")) {
+            e.preventDefault();
+            preview(e.target);
+          }
+        };
+        // With an odd number of upright photos, the last is centred on phones instead of leaving a gap.
+        root.querySelectorAll(".gx-spread").forEach((spread) => {
+          const upright = spread.querySelectorAll("img:not(.wide)");
+          const count = upright.length - (spread.matches(".gx-album") ? 0 : 1);
+          if (count % 2) upright[upright.length - 1].classList.add("lone");
+        });
+        root.addEventListener("click", click);
+        addEventListener("keydown", key);
+        // Steps inside the preview by swiping, on touch screens.
+        let from = null;
+        viewer.addEventListener("pointerdown", (e) => (from = e.clientX));
+        viewer.addEventListener("pointerup", (e) => {
+          if (from !== null && Math.abs(e.clientX - from) > 50) view(at + (e.clientX < from ? 1 : -1));
+          from = null;
+        });
+        show(0);
+        return () => {
+          root.removeEventListener("click", click);
+          removeEventListener("keydown", key);
+        };
+      },
       html: `<div class="gx-binder">
         <a class="gx-back" href="#home">Back</a>
         <h1>${esc(styling.title)}</h1>
-        ${styling.shoot ? `<h2>${esc(styling.shoot)}</h2>` : ""}
-        ${Array.from({ length: spreads }, (_, p) => `<section class="gx-spread">
-          ${Array.from({ length: 9 }, (_, i) => slot(p * 9 + i)).join("")}
-          <i></i><i></i><i></i>
-          <small>(${String(p + 1).padStart(2, "0")})</small>
-        </section>`).join("")}
-        <a class="gx-book" href="#contact">Book a styling</a>
+        <nav class="gx-shoots" aria-label="Chapters">${chapters.map((c, i) => `<button type="button" data-chapter="${i}"><small>Chapter ${i + 1}</small>${esc(c.title)}</button>`).join("")}</nav>
+        ${chapters.map((c, i) => `<div class="gx-chapter"${i ? " hidden" : ""}>
+          <h2><small>Chapter ${i + 1}</small>${esc(c.title)}</h2>
+          <div class="gx-reading">
+            <div class="gx-side prev">${i ? `<button type="button" data-chapter="${i - 1}" aria-label="Previous chapter: ${esc(chapters[i - 1].title)}">‹</button>` : ""}</div>
+            <div class="gx-pages">${c.spreads.map((s) => `<section class="gx-spread${s.cls}">
+              ${s.inner}<i></i><i></i><i></i>
+            </section>`).join("")}</div>
+            <div class="gx-side next">${i < chapters.length - 1 ? `<button type="button" data-chapter="${i + 1}" aria-label="Next chapter: ${esc(chapters[i + 1].title)}">›</button>` : ""}</div>
+          </div>
+          ${c.about ? `<div class="gx-about">${c.about.map((p, n) => `<p${!n && p.length < 260 ? ` class="lead"` : ""}>${esc(p)}</p>`).join("")}</div>` : ""}
+        </div>`).join("")}
+        <dialog class="gx-viewer" aria-label="Photo preview">
+          <form method="dialog"><button>Close</button></form>
+          <figure><img src="data:," alt=""><figcaption></figcaption></figure>
+          <button type="button" class="prev" data-view="-1" aria-label="Previous photo">‹</button>
+          <button type="button" class="next" data-view="1" aria-label="Next photo">›</button>
+        </dialog>
       </div>`,
     };
   },
@@ -178,14 +299,26 @@ const routes = {
     </div>`,
   }),
 
-  design: () => ({
-    title: design.title,
-    html: `${crumbs([["Portfolio", "#home"], ["About", "#about"], ["Design"]])}
-      ${head("03 · Design", design.title, design.blurb)}
-      <div class="cards">${design.disciplines.map((d) => `<a class="card" href="#${d.slug}">${d.image ? `<div class="art"><img src="${esc(d.image)}" alt="" style="width:100%;height:100%;object-fit:cover"></div>` : `<div class="art ${d.variant}"></div>`}<b>${esc(d.title)}</b><small>${esc(d.blurb)}</small></a>`).join("")}</div>
-      ${note("Placeholder thumbnails. Swap in your work.")}
-      ${steps(["← All sections", "#home"], ["Contact →", "#contact", true])}`,
-  }),
+  // Laid out like the home page's sections: an object in a thin white square, its name underneath.
+  design: () => {
+    const objects = {
+      "graphic-design": "/assets/icon-laptop.webp",
+      "book-design": "/assets/icon-book.webp",
+      "tshirt-design": "/assets/icon-shirt.webp",
+    };
+    return {
+      title: design.title,
+      gallery: true,
+      html: `<div class="gx-sections">
+        <a class="gx-back" href="#home">Back</a>
+        <h1>${esc(design.title)}</h1>
+        <nav aria-label="${esc(design.title)}">${design.disciplines.map((d) => `<a class="${esc(d.slug)}" href="#${d.slug}">
+          <span class="gx-square"><img src="${esc(objects[d.slug])}" alt=""></span>
+          <b>${esc(d.title)}</b>
+        </a>`).join("")}</nav>
+      </div>`,
+    };
+  },
 
   contact: () => ({
     title: "Contact",
@@ -231,8 +364,11 @@ writing.pieces.filter((p) => p.work).forEach((p) => {
         const tag = e.target.closest("button[aria-controls]");
         if (!tag) return;
         const open = tag.getAttribute("aria-expanded") !== "true";
-        tag.setAttribute("aria-expanded", String(open));
-        root.querySelector(`#${tag.getAttribute("aria-controls")}`).hidden = !open;
+        tag.closest("li").querySelectorAll("button[aria-controls]").forEach((other) => {
+          const show = other === tag && open;
+          other.setAttribute("aria-expanded", String(show));
+          root.querySelector(`#${other.getAttribute("aria-controls")}`).hidden = !show;
+        });
       };
       root.addEventListener("click", toggle);
       return () => root.removeEventListener("click", toggle);
@@ -244,12 +380,22 @@ writing.pieces.filter((p) => p.work).forEach((p) => {
         <div class="gx-embed${w.fill ? " fill" : ""}"><iframe src="https://www.instagram.com/p/${esc(w.post)}/embed/" title="${esc(p.title)} Instagram post: ${esc(w.roles.join(", "))}" loading="lazy" scrolling="no"></iframe></div>
         <div class="gx-role">
           <span>My role</span>
-          <p>${w.roles.map((r) => (r === "Copywriting" && w.copy
-            ? `<button type="button" aria-expanded="false" aria-controls="copy-${esc(w.post)}">${esc(r)}</button>`
-            : `<b>${esc(r)}</b>`)).join("")}</p>
+          <p>${w.roles.map((r) => {
+            const kind = r === "Copywriting" && w.copy ? "copy" : r === "Script writing" && w.script ? "script" : "";
+            return kind
+              ? `<button type="button" class="gx-drop ${kind}" aria-expanded="false" aria-controls="${kind}-${esc(w.post)}">${esc(r)}</button>`
+              : `<b>${esc(r)}</b>`;
+          }).join("")}</p>
           ${w.note ? `<em>${esc(w.note)}</em>` : ""}
         </div>
-        ${w.copy ? `<div class="gx-copy" id="copy-${esc(w.post)}" tabindex="0" role="region" aria-label="The copy" hidden>${esc(w.copy)}</div>` : ""}
+        ${w.script ? `<div class="gx-sheet script" id="script-${esc(w.post)}" hidden>
+          <header><b>Script</b><span>${esc(p.title)}</span></header>
+          <div class="gx-lines" tabindex="0" role="region" aria-label="The script">${esc(w.script)}</div>
+        </div>` : ""}
+        ${w.copy ? `<div class="gx-sheet copy" id="copy-${esc(w.post)}" hidden>
+          <header><b>The copy</b><span>${esc(p.title)}</span></header>
+          <div class="gx-lines" tabindex="0" role="region" aria-label="The copy">${esc(w.copy)}</div>
+        </div>` : ""}
         <a href="https://www.instagram.com/p/${esc(w.post)}/" target="_blank" rel="noopener">View on Instagram</a>
       </li>`).join("")}</ul>
       ${p.newsletters ? `<section class="gx-news">
@@ -306,6 +452,29 @@ design.disciplines.forEach((d, i) => {
     html: `${crumbs([["Portfolio", "#home"], ["Design", "#design"], [esc(d.title)]])}
       ${head(`Design · 0${i + 1}`, esc(d.title), esc(d.lead))}${tiles(d.items)}${note("Placeholder tiles. Swap in your projects.")}
       ${steps(["← All design", "#design"], next ? [`Next: ${esc(next.title)} →`, `#${next.slug}`, true] : ["Contact →", "#contact", true])}`,
+  });
+});
+
+// A discipline with a video shows that film on the burgundy ground.
+design.disciplines.filter((d) => d.video).forEach((d) => {
+  routes[d.slug] = () => ({
+    title: d.title,
+    nav: "sections",
+    gallery: true,
+    html: `<div class="gx-film">
+      <a class="gx-back" href="#design">Back</a>
+      <h1>${esc(d.title)}</h1>
+      <video src="${esc(d.video)}" controls playsinline preload="metadata"></video>
+      <p hidden>The video is coming soon.</p>
+    </div>`,
+    mount: (root) => {
+      const film = root.querySelector("video");
+      film.addEventListener("error", () => {
+        film.hidden = true;
+        root.querySelector(".gx-film p").hidden = false;
+      });
+      return () => film.pause();
+    },
   });
 });
 

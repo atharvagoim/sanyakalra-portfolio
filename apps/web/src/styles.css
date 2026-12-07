@@ -193,8 +193,8 @@ body.is-deck main{padding:0}
 .box::after{content:"";position:absolute;inset:0;border:1.5px solid #fff;box-shadow:0 0 8px rgba(255,200,210,.7);transition:box-shadow .3s,inset .3s}
 /* Outside the boxes the fruit is blurred; inside, the sharp picture shows. It is moved exactly the
    opposite way to its box, so the fruit never shifts. */
-.berry > img.cut{filter:blur(.34cqw) drop-shadow(0 0 1.6cqw rgba(255,60,90,.35))}
-@media(max-width:700px){.berry > img.cut{filter:blur(.8cqw) drop-shadow(0 0 1.6cqw rgba(255,60,90,.35))}}
+.berry > img.cut{filter:blur(.2cqw) drop-shadow(0 0 1.6cqw rgba(255,60,90,.35))}
+@media(max-width:700px){.berry > img.cut{filter:blur(.5cqw) drop-shadow(0 0 1.6cqw rgba(255,60,90,.35))}}
 .win{position:absolute;inset:0;overflow:hidden}
 .see{position:absolute;translate:calc((var(--mx,0px) + var(--ox,0px))*-1) calc((var(--my,0px) + var(--oy,0px))*-1);animation:undrift var(--float) ease-in-out infinite;transition:translate .25s ease-out}
 .see img{position:absolute;display:block;max-width:none;-webkit-user-drag:none}
@@ -263,3 +263,16 @@ body.is-deck main{padding:0}
   .s-cover .cv{top:0}
   .tw.m-only{width:calc(var(--s) * 2);margin:calc(var(--s) * -1) 0 0 calc(var(--s) * -1)}
 }
+
+/* a thin white square around each section icon, with its name underneath */
+.it::before{content:"";position:absolute;left:3.5cqw;top:-.5cqw;width:23cqw;height:23cqw;border:1px solid #fff;pointer-events:none;transition:background .3s}
+.it:hover::before{background:rgba(255,255,255,.07)}
+.it span{top:24.5cqw}
+@media(max-width:700px){
+  .it{transform:scale(1.25)}
+  .it:active{transform:scale(1.2)}
+  .it::before{left:4cqw;top:0;width:22cqw;height:22cqw}
+}
+/* sit each object in the middle of its square */
+.it.disc .ic,.it.disc .sh{margin-top:-2cqw}
+.it.type .ic,.it.type .sh{margin-top:-.8cqw}

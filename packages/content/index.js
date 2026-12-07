@@ -27,12 +27,60 @@ export const about = {
 
 // variant: v0..v5 picks a placeholder tile style until you add real images.
 // To use a real image, add `image: "/images/look-01.jpg"` and put the file in apps/web/public/images/.
+// What each styling chapter is about, one string per paragraph.
+const stylingAbout = {
+  "couturverse": [
+    "Educating through sensory storytelling, showing how materials, motifs, and techniques grow from ecological and cultural roots.",
+    "By 2030, luxury retail is no longer a place — it’s an experience that thinks, feels, and evolves with you. Luxury retail has dissolved the boundary between nature and couture. The Botanical Couture Lab is a living, breathing environment where fashion grows, evolves, and responds — just like the ecosystem it is inspired by. Guests enter a space that feels less like a store and more like an enchanted atelier hidden inside a forest. Drapes mimic the depth of old-growth canopies, while the ground is softened with moss, wild foliage, and textured greenery. A sculpted sofa sits like a relic of quiet luxury amid nature, inviting guests to pause, feel, and reconnect.",
+  ],
+  "cosmicore": [
+    "This concept merges the status-driven Y2K aesthetic with the anti-establishment, free-spirited ethos of the hippie era. It's about embracing individuality, self expression, and personal values while still indulging in the glamour of the Y2K era.",
+    "Regina George, the queen bee of Mean Girls, was teleported back in time to the hippie era. Her pristine Y2K wardrobe was a stark contrast to the hippie attire of the 60s. Despite her initial shock, Regina adapted quickly. She embraced the hippie spirit, joining peace rallies, learning to play the guitar, and even participating in a few tie dye sessions. Although she missed her designer labels and status symbols, Regina found joy in the carefree, anti-establishment lifestyle. She realized that true happiness wasn't about appearances or popularity, but about embracing individuality and living authentically.",
+  ],
+  "first-love": [
+    "Exploring the soft chaos of a girl's first love in her teens.",
+    "In collaboration with Fiora Tales, a contemporary womenswear label founded by Farah, First love expands the inner world beyond physical space. A quiet bedroom transforms into a dreamlike landscape of soft clouds, pastel light, butterflies, and blooming flowers—each symbolizing emotions that are just beginning to unfold. As reality softens and colors grow warmer, she moves through the space almost weightless, suspended between who she was and who she is becoming. Doors open into endless skies, suggesting hope and imagined futures. In this moment, first love becomes a surreal universe where emotion, identity, and imagination gently merge.",
+  ],
+  "echoes-of-eras": [
+    "Reincarnation through Fashion",
+    "A journey through time, embodied in a modern interpretation of historical styles, reflecting the enduring spirit of a soul that has lived through pivotal moments in history.",
+    "Inspiration: This shoot draws inspiration from the Victorian era, specifically Queen Victoria's lifelong mourning and its impact on fashion. It also explores the evolution of women's fashion from the late 18th century through the 19th century, incorporating elements of subversive fashion that emerged in the wake of the French Revolution and the Gothic and Victorian eras, with subtle Indian influences woven throughout.",
+    "Narrative: The narrative centers around a reincarnated soul who has lived through the tumultuous eras of the late 1790s, the 1800s, and the Victorian period. This soul carries the echoes of these times within them, expressed through their personal style. The shoot captures this journey through fashion, showcasing how each era has left its mark.",
+  ],
+  "madhubala": [
+    "Madhubala’s life was a paradox—draped in beauty, yet burdened by silent struggles. While the world saw a luminous star, few knew of the pain she carried behind her enchanting smile. This shoot is a tribute to her journey—not as a tale of tragedy, but as a testament to her unwavering strength, resilience, and timeless legacy.",
+    "Despite the hardships she endured, Madhubala never let sorrow define her. She remained a symbol of grace, determination, and brilliance—a woman who rose above her circumstances and became an eternal icon. Through this shoot, we celebrate her spirit, capturing the depth of her existence beyond the silver screen. Her story reminds us that struggles may shape us, but they do not diminish us. True radiance comes not just from beauty, but from an unbreakable spirit—one that, like Madhubala, continues to shine beyond time.",
+  ],
+  "denim": [
+    "Drawing subtle inspiration from Black activism and the rise of hip-hop culture, the narrative reveals how denim crossed boundaries of race, class, and body type to become a truly democratic fabric. A diverse cast embodies unity without uniformity, celebrating individuality across ethnicity, gender expression, and form. Structured silhouettes gradually soften into fluid styling, reflecting a shift from constraint to liberation. Texture and craftsmanship take precedence over overt symbolism, keeping the story visually refined. The visual language balances restraint with quiet strength, allowing history to be felt rather than stated. Hip-hop’s influence appears through posture, attitude, and styling rather than literal references. Each frame positions denim as both cultural artifact and contemporary luxury. The shoot honors resilience, creativity, and collective memory woven into every seam. The final narrative presents denim as timeless, borderless, and deeply human.",
+  ],
+  "mango": [
+    "The duality of the 1960s—a time when women were beginning to break barriers but still faced societal restrictions. The go-go cages symbolize the confines of expectations, while the vibrant energy of the women inside represents their fight for liberation. The 1960s was a transformative decade for women, marked by a growing demand for independence, self-expression, and bodily autonomy. Among the many cultural shifts that took place, go-go dancers emerged as bold, unapologetic figures who embodied this newfound liberation. However, despite their influence on fashion, music, and nightlife, they were often undervalued and disrespected, seen only as bar dancers rather than as individuals asserting their agency in a male-dominated world.",
+    "This project aims to challenge that narrative by reframing go-go girls as symbols of empowerment, not exploitation. They were women who took control of their own image, defied societal norms, and created their own sources of income—breaking away from the expectation that a woman’s place was at home.",
+  ],
+  "fashion-photography": [
+    "Sustainability Editorial Shoot for a premium resort-wear brand VERANDAH.",
+    "“Tides of Existence” is a visual meditation on sustainability, inspired by Verandah’s nature driven ethos. Set against the ocean, the shoot explores fashion’s cyclical journey—worn, repurposed, and reborn. Flowing fabrics, organic textures, and coastal elements reflect the harmony between clothing and nature, where nothing is ever lost, only transformed by time, memory, and movement.",
+  ],
+};
+
 export const styling = {
   title: "Styling",
   blurb: "Selected looks and lookbooks.",
   // Put pictures in apps/web/public/styling and list them here, e.g. "/styling/1.jpg".
   // Every nine fill one two-page spread of the binder; empty slots show until then.
+  // More shoots. Pictures are apps/web/public/styling/<folder>/1.jpg, 2.jpg, ...; "wide" lists the landscape ones.
+  projects: [
+    { title: "Cosmicore", folder: "cosmicore", count: 5, about: stylingAbout["cosmicore"] },
+    { title: "Madhubala", folder: "madhubala", count: 16, about: stylingAbout["madhubala"] },
+    { title: "First Love", folder: "first-love", count: 9, about: stylingAbout["first-love"] },
+    { title: "Echoes of Eras", folder: "echoes-of-eras", count: 9, about: stylingAbout["echoes-of-eras"] },
+    { title: "Denim", folder: "denim", count: 5, about: stylingAbout["denim"] },
+    { title: "Coutureverse", folder: "couturverse", count: 6, wide: [4, 6], about: stylingAbout["couturverse"] },
+    { title: "Fashion Photography", folder: "fashion-photography", count: 6, wide: [5], about: stylingAbout["fashion-photography"] },
+  ],
   shoot: "Mango x Gogo",
+  shootAbout: stylingAbout["mango"],
   photos: [
     "/styling/mango-gogo-1.jpg",
     "/styling/mango-gogo-2.jpg",
@@ -59,6 +107,13 @@ const sampleBody = [
   "Use the middle of the article for the reporting or argument: who you spoke to, what you saw, and your point of view.",
   "Close on the idea you want the reader to carry away, not a summary of what they just read.",
 ];
+
+// The scripts, by Instagram post code. Paste each one between its backticks; blank lines are kept.
+const subkoScripts = {
+  DcgG2EOIgXr: ``,
+  DaSiWwwk3Dk: ``,
+  DbvV1vbIvsS: ``,
+};
 
 // The Subko captions written as copy, by Instagram post code.
 const subkoCopy = {
@@ -168,11 +223,11 @@ export const writing = {
       ],
       // Instagram posts: the code is the part after instagram.com/p/
       work: [
-        { post: "DcgG2EOIgXr", roles: ["Script writing", "Copywriting"], copy: subkoCopy.DcgG2EOIgXr },
+        { post: "DcgG2EOIgXr", roles: ["Script writing", "Copywriting"], script: subkoScripts.DcgG2EOIgXr, copy: subkoCopy.DcgG2EOIgXr },
         { post: "Dah8t4GoJiv", roles: ["Copywriting"], copy: subkoCopy.Dah8t4GoJiv },
-        { post: "DaSiWwwk3Dk", roles: ["Shoot assisting", "Script writing"] },
+        { post: "DaSiWwwk3Dk", roles: ["Shoot assisting", "Script writing"], script: subkoScripts.DaSiWwwk3Dk },
         { post: "DZ7tgEuBnGB", roles: ["Copywriting"], copy: subkoCopy.DZ7tgEuBnGB },
-        { post: "DbvV1vbIvsS", roles: ["Shoot assisting", "Script writing", "Copywriting"], copy: subkoCopy.DbvV1vbIvsS },
+        { post: "DbvV1vbIvsS", roles: ["Shoot assisting", "Script writing", "Copywriting"], script: subkoScripts.DbvV1vbIvsS, copy: subkoCopy.DbvV1vbIvsS },
         { post: "DcGd6MVCFU0", roles: ["Label writing"], note: "For a new line of chocolate bars" },
         { post: "Dakht1NCHU7", fill: true, roles: ["Copywriting"], copy: subkoCopy.Dakht1NCHU7 },
         { post: "Da2B5PxCG_I", fill: true, roles: ["Copywriting"], copy: subkoCopy.Da2B5PxCG_I },
@@ -185,10 +240,10 @@ export const writing = {
         disclaimer: "Concept project. Not affiliated with or endorsed by Louis Vuitton.",
         // pictures are in apps/web/public/lv
         mails: [
-          { title: "The formal invite", roles: ["Communication", "Copywriting"], img: "/lv/mail-invite.jpg", alt: "Louis Vuitton lipsticks on a deep red ground",
+          { title: "The formal invite", roles: ["Communication", "Copywriting"], img: "/lv/mail-invite-lipsticks.jpg", alt: "Louis Vuitton lipsticks on a deep red ground",
             subject: "Louis Vuitton cordially invites you to an exclusive evening",
             body: "Dear Ira,\n\nThis October, the Maison unveils La Beauté, its first beauty collection — an ode to scarlet tones, satin textures, and the art of fragrance. With this debut, Louis Vuitton extends its timeless craftsmanship into an extraordinary new chapter.\n\nThe evening will bring together the Maison’s global vision with the vibrance of India. The celebration will be graced by Deepika Padukone, Brand Ambassador for Louis Vuitton in India, and Pietro Beccari, Chairman and Chief Executive Officer of Louis Vuitton,\n\nThe Creative Director for Louis Vuitton's cosmetic line, La Beauté’s mind Dame Pat McGrath, along with distinguished voices from fashion, cinema, and culture.\n\nYou’ll be among the first to discover the debut collection: the striking shades of LV Rouge, the refined finish of LV Baume, and the sculpted depth of LV Ombres, presented in harmony with Louis Vuitton accessories that embody timeless sophistication.\n\nDate: Thursday, October 10, 2025\nTime: 6:00 PM\nVenue: The St. Regis, Mumbai\nDress Code: Scarlet & Satin\n\nSanya Kalra\nPR Manager – Louis Vuitton Mumbai" },
-          { title: "Save the date", roles: ["Communication", "Copywriting"], img: "/lv/mail-save-the-date.jpg", alt: "Save the date for an evening with La Beauté, 10 October 2025",
+          { title: "Save the date", roles: ["Communication", "Copywriting"], img: "/lv/mail-save-the-date-new.jpg", alt: "Save the date for an evening with La Beauté, 10 October 2025",
             subject: "Save the Date | An Exclusive Louis Vuitton Evening in Mumbai",
             body: "Dear Ira,\n\nLouis Vuitton invites you to discover a new beginning.\n\nThe Maison’s first beauty collection — La Beaute a celebration of scarlet, satin, and scent.\n\nBe part of an evening that brings together the worlds of fashion, beauty, and artistry, as Mumbai becomes the stage for this global debut.\n\nDate: Thursday, October 10, 2025\nTime: 6:00 PM\nVenue: The St. Regis, Mumbai\nDress Code: Scarlet & Satin\n\nSanya Kalra\nPR Manager – Louis Vuitton Mumbai" },
         ],
@@ -199,8 +254,8 @@ export const writing = {
         inviteHeading: "The formal invite",
         inviteRoles: ["Visual design", "Copywriting"],
         invites: [
-          { img: "/lv/invite-front.jpg", alt: "Launch party invitation, October 10, 2025" },
-          { img: "/lv/invite-about.jpg", alt: "About the La Beauté event" },
+          { img: "/lv/invite-front-new.jpg", alt: "Launch party invitation, October 10, 2025" },
+          { img: "/lv/invite-about-new.jpg", alt: "About the La Beauté event" },
         ],
         teaserHeading: "Social media posts",
         teaserRoles: ["Visual design", "Copywriting"],
@@ -229,7 +284,10 @@ export const design = {
         { title: "Social campaign", tag: "2024", variant: "v5" },
         { title: "Packaging", tag: "2024", variant: "v3" },
       ] },
-    { slug: "book-design", title: "Book design", blurb: "Covers and layouts", lead: "Covers, spreads and typesetting.", variant: "v4",
+    { slug: "book-design", title: "Book design",
+      // the film in apps/web/public/videos (a space in the name is written %20)
+      video: "/videos/SANYA%20KALRA.mp4",
+      blurb: "Covers and layouts", lead: "Covers, spreads and typesetting.", variant: "v4",
       items: [
         { title: "Cover 01", tag: "Fiction", variant: "v4" },
         { title: "Cover 02", tag: "Non-fiction", variant: "v2" },
@@ -268,16 +326,16 @@ export const tshirtDesigns = [
   { img: a("t-lucid-dreams"), colour: "black", name: "Lucid Dreams", view: "back", alt: "Lucid Dreams T-shirt, back" },
   { img: a("t-self-care"), colour: "black", name: "Self Care 101", view: "front", alt: "Self Care 101 T-shirt, front" },
   { img: a("t-eagle"), colour: "white", name: "Eagle", view: "back", alt: "Eagle T-shirt, back" },
-  { img: a("t-dragon"), colour: "white", name: "Dragon", view: "back", alt: "Dragon T-shirt, back" },
+  { img: a("t-dragon-vastre"), colour: "white", name: "Dragon", view: "back", alt: "Dragon T-shirt, back" },
   { img: a("t-make-it-happen"), colour: "colour", name: "Make It Happen", view: "back", alt: "Make It Happen T-shirt, back" },
-  { img: a("t-warning"), colour: "white", name: "Lips", view: "back", alt: "Lips T-shirt, back" },
+  { img: a("t-she-bites"), colour: "white", name: "Lips", view: "back", alt: "Lips T-shirt, back" },
   { img: a("t-confetti"), colour: "white", name: "Confetti", view: "front", alt: "Confetti T-shirt, front" },
   { img: a("t-monaco"), colour: "white", name: "Monaco", view: "back", alt: "Monaco T-shirt, back" },
   { img: a("t-oblivion"), colour: "colour", name: "Oblivion", view: "back", alt: "Oblivion T-shirt, back" },
-  { img: a("t-bornyng-skull"), colour: "colour", name: "Statue", view: "front", alt: "Statue T-shirt, front" },
+  { img: a("t-bornyng-statue"), colour: "colour", name: "Statue", view: "front", alt: "Statue T-shirt, front" },
   { img: a("t-vastre"), colour: "white", name: "Halftone", view: "back", alt: "Halftone T-shirt, back" },
   { img: a("t-snake-tiger"), colour: "black", name: "Snake & Tiger", view: "back", alt: "Snake & Tiger T-shirt, back" },
   { img: a("t-metal-dream"), colour: "white", name: "Metal Dream", view: "back", alt: "Metal Dream T-shirt, back" },
-  { img: a("t-want-a-tour"), colour: "white", name: "Road Trip", view: "front", alt: "Road Trip T-shirt, front" },
+  { img: a("t-bornyng-tour"), colour: "white", name: "Road Trip", view: "front", alt: "Road Trip T-shirt, front" },
   { img: a("t-utopia"), colour: "black", name: "Utopia", view: "front", alt: "Utopia T-shirt, front" },
 ];
