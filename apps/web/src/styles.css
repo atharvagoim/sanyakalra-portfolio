@@ -355,3 +355,16 @@ body.is-deck main{padding:0}
 .ct i{border-color:#f4efe6}
 .ct:hover i{background:rgba(244,239,230,.1)}
 .ct:focus-visible{outline-color:#f4efe6}
+
+/* phones: the three contact icons share one row, with no boxes round them */
+@media(max-width:700px){
+  .cts{flex-direction:row;align-items:flex-start;justify-content:space-around;gap:0}
+  .ct{flex:1 1 0;gap:3cqw}
+  .ct i{width:auto;aspect-ratio:auto;border:0;background:none}
+  .ct:hover i{background:none}
+  .ct svg{width:11cqw;height:11cqw}
+  .ct span{margin-top:0;font-size:3cqw}
+  /* the number and addresses stay in the page for screen readers, and open on a tap */
+  .ct b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .s-contact{padding-bottom:22cqw}
+}
