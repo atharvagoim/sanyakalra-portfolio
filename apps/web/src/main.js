@@ -148,6 +148,14 @@ const routes = {
         <a class="it type" href="#writing" style="--l:35.6cqw"><i class="mk sh" style="background-image:url(/home/typewriter-shadow.jpg);-webkit-mask-image:url(/home/typewriter-shadow-mask.png);mask-image:url(/home/typewriter-shadow-mask.png)"></i><i class="mk ic" style="background-image:url(/home/typewriter.jpg);-webkit-mask-image:url(/home/typewriter-mask.png);mask-image:url(/home/typewriter-mask.png)"></i><span>Writing</span></a>
         <a class="it disc" href="#design" style="--l:65.1cqw"><i class="mk sh" style="background-image:url(/home/vinyl-shadow.jpg);-webkit-mask-image:url(/home/vinyl-shadow-mask.png);mask-image:url(/home/vinyl-shadow-mask.png)"></i><i class="mk ic" style="background-image:url(/home/vinyl.jpg);-webkit-mask-image:url(/home/vinyl-mask.png);mask-image:url(/home/vinyl-mask.png)"></i><span>Design</span></a>
       </nav>
+      <section class="slide s-contact" aria-label="Contact">
+        <h2>Contact</h2>
+        <div class="cts">
+          <a class="ct" href="tel:${site.contact.phone.replace(/\s/g, "")}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></i><span>Call</span><b>${esc(site.contact.phone)}</b></a>
+          <a class="ct" href="mailto:${esc(site.contact.email)}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></i><span>Email</span><b>${esc(site.contact.email)}</b></a>
+          <a class="ct" href="${esc(site.contact.instagramUrl)}" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="#fff"/></svg></i><span>Instagram</span><b>${esc(site.contact.instagram)}</b></a>
+        </div>
+      </section>
     </div>`,
   }),
 
@@ -183,7 +191,7 @@ const routes = {
         about: project.about,
         spreads: album(project).map((pages) => ({
           cls: " gx-album",
-          inner: pages.map((page) => `<div class="gx-page n${page.length}">${page.map((x) => photo(`/styling/${project.folder}/${x.n}.jpg`, `${project.title}, photo ${x.n}`, x.wide ? "wide" : "")).join("")}</div>`).join(""),
+          inner: pages.map((page, side) => `<div class="gx-page ${side ? "r" : "l"} n${page.length}">${page.map((x) => photo(`/styling/${project.folder}/${x.n}.jpg`, `${project.title}, photo ${x.n}`, x.wide ? "wide" : "")).join("")}</div>`).join(""),
         })),
       })),
     ];
@@ -201,8 +209,80 @@ const routes = {
         let open = 0;
         let shots = [];
         let at = 0;
+        const wide = matchMedia("(min-width: 701px)");
+        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const where = chapters.map(() => 0); // the spread open in each chapter
+        let busy = false;
+        let timer = 0;
+        const spreadsOf = (n) => [...sections[n].querySelectorAll(".gx-pages > .gx-spread")];
+        // arrows and the "spread x of y" line, for the chapter on show
+        const refresh = () => {
+          const n = spreadsOf(open).length, i = where[open];
+          const paged = wide.matches && n > 1;
+          const count = sections[open].querySelector(".gx-count");
+          count.textContent = paged ? `Spread ${i + 1} of ${n}` : "";
+          const [prev, next] = sections[open].querySelectorAll(".gx-side button");
+          prev.disabled = open === 0 && (!paged || i === 0);
+          next.disabled = open === chapters.length - 1 && (!paged || i === n - 1);
+        };
+        const land = (n, i) => spreadsOf(n).forEach((s, k) => s.classList.toggle("on", k === i));
+        // turn a page inside the chapter; false when there is no further page to turn to
+        const turn = (dir) => {
+          const list = spreadsOf(open), from = where[open], to = from + dir;
+          if (!wide.matches || to < 0 || to >= list.length) return false;
+          if (busy) return true;
+          if (calm) { where[open] = to; land(open, to); refresh(); return true; }
+          busy = true;
+          const cur = list[from], next = list[to];
+          const pages = sections[open].querySelector(".gx-pages");
+          const leaf = document.createElement("div");
+          leaf.className = `gx-leaf ${dir > 0 ? "right" : "left"}`;
+          leaf.setAttribute("aria-hidden", "true");
+          const face = (kind, page) => {
+            const f = document.createElement("div");
+            f.className = `face ${kind}`;
+            const copy = page.cloneNode(true);
+            copy.querySelectorAll("img").forEach((img) => { img.loading = "eager"; img.removeAttribute("tabindex"); img.removeAttribute("role"); });
+            f.append(copy);
+            return f;
+          };
+          // a page's front is the half it is leaving; its back is the half of the next spread it reveals
+          leaf.append(face("front", cur.querySelector(dir > 0 ? ".gx-page.r" : ".gx-page.l")), face("back", next.querySelector(dir > 0 ? ".gx-page.l" : ".gx-page.r")));
+          // the leaf is exactly as big as one page of the notebook, measured rather than guessed
+          const w = cur.offsetWidth, h = cur.offsetHeight;
+          Object.assign(leaf.style, { width: `${w / 2}px`, height: `${h}px`, top: `${cur.offsetTop}px`, left: `${cur.offsetLeft + (dir > 0 ? w / 2 : 0)}px` });
+          pages.append(leaf);
+          const edge = "-60px";
+          const finish = () => {
+            clearTimeout(timer);
+            leaf.removeEventListener("transitionend", ended);
+            cur.style.clipPath = next.style.clipPath = "";
+            cur.classList.remove("on");
+            where[open] = to;
+            refresh();
+            // keep the leaf until the new spread has been painted, so nothing flashes
+            setTimeout(() => { leaf.remove(); busy = false; }, 60);
+          };
+          const ended = (e) => { if (e.target === leaf && e.propertyName === "transform") finish(); };
+          // every picture on the leaf is decoded before it moves, or a page could turn up blank
+          const ready = Promise.all([...leaf.querySelectorAll("img"), ...next.querySelectorAll("img")].map((img) => (img.decode ? img.decode().catch(() => {}) : null)));
+          Promise.race([ready, new Promise((go) => setTimeout(go, 800))]).then(() => {
+            // the old spread keeps the half that stays put, the new one the half that is being uncovered
+            cur.style.clipPath = dir > 0 ? `inset(${edge} 50% ${edge} ${edge})` : `inset(${edge} ${edge} ${edge} 50%)`;
+            next.style.clipPath = dir > 0 ? `inset(${edge} ${edge} ${edge} 50%)` : `inset(${edge} 50% ${edge} ${edge})`;
+            next.classList.add("on");
+            void leaf.offsetWidth;
+            setTimeout(() => {
+              leaf.classList.add("go");
+              leaf.addEventListener("transitionend", ended);
+              timer = setTimeout(finish, 1500);
+            }, 40);
+          });
+          return true;
+        };
         const show = (i) => {
           open = (i + chapters.length) % chapters.length;
+          refresh();
           sections.forEach((s, n) => (s.hidden = n !== open));
           tabs.forEach((t, n) => (n === open ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current")));
           // on phones the chapter list is a sideways strip: keep the open one in the middle
@@ -221,6 +301,18 @@ const routes = {
           viewer.showModal();
         };
         const click = (e) => {
+          const step = e.target.closest("button[data-step]");
+          if (step && !step.closest(".gx-viewer")) {
+            const dir = Number(step.dataset.step);
+            // the arrows turn the pages first, then carry on into the next (or previous) chapter
+            if (!turn(dir) && !busy && open + dir >= 0 && open + dir < chapters.length) {
+              show(open + dir);
+              where[open] = dir > 0 ? 0 : Math.max(0, spreadsOf(open).length - 1);
+              land(open, where[open]);
+              refresh();
+            }
+            return;
+          }
           const tab = e.target.closest("button[data-chapter]");
           if (tab) {
             show(Number(tab.dataset.chapter));
@@ -229,14 +321,15 @@ const routes = {
           }
           const img = e.target.closest(".gx-spread img");
           if (img) return preview(img);
-          const step = e.target.closest("button[data-view]");
-          if (step) return view(at + Number(step.dataset.view));
+          const pick = e.target.closest("button[data-view]");
+          if (pick) return view(at + Number(pick.dataset.view));
           // a click beside the photo closes the preview
           if (e.target === viewer || e.target.matches(".gx-viewer figure")) viewer.close();
         };
         const key = (e) => {
           if (viewer.open && e.key === "ArrowRight") view(at + 1);
           else if (viewer.open && e.key === "ArrowLeft") view(at - 1);
+          else if (!viewer.open && (e.key === "ArrowRight" || e.key === "ArrowLeft") && !e.altKey && !e.ctrlKey && !e.metaKey) sections[open].querySelector(`.gx-side.${e.key === "ArrowRight" ? "next" : "prev"} button`).click();
           else if (!viewer.open && (e.key === "Enter" || e.key === " ") && e.target.matches?.(".gx-spread img")) {
             e.preventDefault();
             preview(e.target);
@@ -257,8 +350,11 @@ const routes = {
           if (from !== null && Math.abs(e.clientX - from) > 50) view(at + (e.clientX < from ? 1 : -1));
           from = null;
         });
+        wide.addEventListener("change", refresh);
         show(0);
         return () => {
+          clearTimeout(timer);
+          wide.removeEventListener("change", refresh);
           root.removeEventListener("click", click);
           removeEventListener("keydown", key);
         };
@@ -270,12 +366,13 @@ const routes = {
         ${chapters.map((c, i) => `<div class="gx-chapter"${i ? " hidden" : ""}>
           <h2><small>Chapter ${i + 1}</small>${esc(c.title)}</h2>
           <div class="gx-reading">
-            <div class="gx-side prev">${i ? `<button type="button" data-chapter="${i - 1}" aria-label="Previous chapter: ${esc(chapters[i - 1].title)}">‹</button>` : ""}</div>
-            <div class="gx-pages">${c.spreads.map((s) => `<section class="gx-spread${s.cls}">
+            <div class="gx-side prev"><button type="button" data-step="-1" aria-label="Previous pages">‹</button></div>
+            <div class="gx-pages">${c.spreads.map((s, n) => `<section class="gx-spread${s.cls}${n ? "" : " on"}">
               ${s.inner}<i></i><i></i><i></i>
             </section>`).join("")}</div>
-            <div class="gx-side next">${i < chapters.length - 1 ? `<button type="button" data-chapter="${i + 1}" aria-label="Next chapter: ${esc(chapters[i + 1].title)}">›</button>` : ""}</div>
+            <div class="gx-side next"><button type="button" data-step="1" aria-label="Next pages">›</button></div>
           </div>
+          <p class="gx-count"></p>
           ${c.about ? `<div class="gx-about">${c.about.map((p, n) => `<p${!n && p.length < 260 ? ` class="lead"` : ""}>${esc(p)}</p>`).join("")}</div>` : ""}
         </div>`).join("")}
         <dialog class="gx-viewer" aria-label="Photo preview">
@@ -296,14 +393,15 @@ const routes = {
       <section class="slide s-folders">
         ${folders()}
       </section>
+      <nav class="m-folders" aria-label="Writing">${FOLDERS.map(([slug, name], i) => `<a href="#${slug}"><span>${esc(name)}</span><b>0${i + 1}</b><em>Open ›</em></a>`).join("")}</nav>
     </div>`,
   }),
 
   // Laid out like the home page's sections: an object in a thin white square, its name underneath.
   design: () => {
     const objects = {
-      "graphic-design": "/assets/icon-laptop.webp",
-      "book-design": "/assets/icon-book.webp",
+      "graphic-design": "/assets/icon-apps.webp",
+      "book-design": "/assets/icon-book-open.webp",
       "tshirt-design": "/assets/icon-shirt.webp",
     };
     return {
@@ -326,9 +424,10 @@ const routes = {
       <div class="contact"><div class="kicker">Contact</div><h1>Let's work together.</h1>
       <div class="list">
         <div class="row"><span>Email</span><b id="mail">${esc(site.contact.email)}</b><button class="btn" id="copy" type="button">Copy</button></div>
+        <div class="row"><span>Phone</span><b>${esc(site.contact.phone)}</b><span></span></div>
         <div class="row"><span>Instagram</span><b>${esc(site.contact.instagram)}</b><span></span></div>
         <div class="row"><span>Based in</span><b>${esc(site.contact.city)}</b><span></span></div>
-      </div>${note("Sample details. Replace in packages/content/index.js.")}</div>
+      </div></div>
       ${steps(["← Back to work", "#home"], ["Home", "#home"])}`,
   }),
 };
@@ -443,6 +542,50 @@ writing.pieces.filter((p) => p.campaign).forEach((p) => {
   });
 });
 
+// A piece that is a website shows the site, then what it is and the vision behind it.
+writing.pieces.filter((p) => p.site).forEach((p) => {
+  const s = p.site;
+  routes[p.slug] = () => ({
+    title: p.title,
+    nav: "sections",
+    gallery: true,
+    mount: (root) => {
+      const view = root.querySelector(".gx-browser .view");
+      const button = root.querySelector("[data-zoom]");
+      const toggle = () => {
+        const on = view.classList.toggle("zoomed");
+        button.setAttribute("aria-pressed", String(on));
+        button.textContent = on ? "Zoom out" : "Zoom in";
+      };
+      button.addEventListener("click", toggle);
+      // drag the page around with the mouse, like a phone screen
+      let grab = null;
+      view.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") grab = { x: e.clientX, y: e.clientY, left: view.scrollLeft, top: view.scrollTop }; });
+      addEventListener("pointermove", (e) => { if (grab) { view.scrollLeft = grab.left - (e.clientX - grab.x); view.scrollTop = grab.top - (e.clientY - grab.y); } });
+      addEventListener("pointerup", () => (grab = null));
+      return () => button.removeEventListener("click", toggle);
+    },
+    html: `<div class="gx-site">
+      <a class="gx-back" href="#writing">Back</a>
+      <h1>${esc(p.title)}</h1>
+      <p class="label">${esc(s.label)}</p>
+      <div class="gx-browser">
+        <div class="bar"><i></i><i></i><i></i><span>fashion2.0</span><button type="button" data-zoom aria-pressed="false">Zoom in</button></div>
+        <div class="view" tabindex="0" role="region" aria-label="${esc(s.alt)}. Scroll to explore."><img src="${esc(s.image)}" alt="" draggable="false"></div>
+        <p class="hint">Scroll inside the window to explore the site</p>
+      </div>
+      <section class="gx-story">
+        <h2>About</h2>
+        ${s.about.map((t) => `<p>${esc(t)}</p>`).join("")}
+      </section>
+      <section class="gx-vision">
+        <h2>Vision</h2>
+        <img src="${esc(s.visionImage)}" alt="Vision slide: ${esc(s.vision.join(" "))}">
+      </section>
+    </div>`,
+  });
+});
+
 // Design disciplines: one route per discipline, with prev/next.
 design.disciplines.forEach((d, i) => {
   const next = design.disciplines[i + 1];
@@ -455,28 +598,168 @@ design.disciplines.forEach((d, i) => {
   });
 });
 
-// A discipline with a video shows that film on the burgundy ground.
-design.disciplines.filter((d) => d.video).forEach((d) => {
+// A discipline with a book shows it as a double-page book whose pages turn.
+design.disciplines.filter((d) => d.book).forEach((d) => {
+  const { folder, skip = [] } = d.book;
+  // the spreads that stay in the book, as numbers in the PDF (counted from 0)
+  const order = Array.from({ length: d.book.spreads }, (_, n) => n).filter((n) => !skip.includes(n + 1));
+  const spreads = order.length;
+  const url = (n) => `${folder}${String(order[n] + 1).padStart(2, "0")}.jpg`;
   routes[d.slug] = () => ({
     title: d.title,
     nav: "sections",
     gallery: true,
-    html: `<div class="gx-film">
+    html: `<div class="gx-flip">
       <a class="gx-back" href="#design">Back</a>
       <h1>${esc(d.title)}</h1>
-      <video src="${esc(d.video)}" autoplay muted controls playsinline preload="auto"></video>
-      <p hidden>The video is coming soon.</p>
+      <div class="stage">
+        <button type="button" class="turn prev" aria-label="Previous pages">‹</button>
+        <div class="book" tabindex="0" role="group" aria-label="${esc(d.title)}: press the arrow keys, or click or swipe, to turn the pages"></div>
+        <button type="button" class="turn next" aria-label="Next pages">›</button>
+      </div>
+      <p class="count"></p>
     </div>`,
     mount: (root) => {
-      const film = root.querySelector("video");
-      // browsers only start a film by itself when it is muted; the property must be set on elements added by script
-      film.muted = true;
-      film.play().catch(() => {});
-      film.addEventListener("error", () => {
-        film.hidden = true;
-        root.querySelector(".gx-film p").hidden = false;
-      });
-      return () => film.pause();
+      const book = root.querySelector(".book");
+      const count = root.querySelector(".count");
+      const prev = root.querySelector(".turn.prev");
+      const next = root.querySelector(".turn.next");
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const single = matchMedia("(max-width: 700px) and (orientation: portrait)");
+      let at = 0; // a spread, or in single-page mode a page (two to a spread)
+      let busy = false;
+      let timer = 0;
+      // COVER PAGE and BACK PAGE are placeholders: the book opens and closes on a single page
+      const pages = Array.from({ length: spreads * 2 }, (_, p) => p).filter((p) => p !== 0 && p !== spreads * 2 - 2);
+      const total = () => (single.matches ? pages.length : spreads);
+      const alone = (i) => !single.matches && (i === 0 || i === spreads - 1);
+      // the left half of the first and last spread is a placeholder: the inner endpaper stands in under a turning leaf
+      const lp = (i) => (i === 0 ? 1 : i === spreads - 1 ? spreads - 2 : i);
+      // what a page of the book is: one picture, shown through its left or right half
+      const look = (i, side) => {
+        if (single.matches) return { backgroundImage: `url(${url(pages[i] >> 1)})`, backgroundPosition: pages[i] & 1 ? "100% 0" : "0 0" };
+        return { backgroundImage: `url(${url(side ? i : lp(i))})`, backgroundPosition: side ? "100% 0" : "0 0" };
+      };
+      const paint = (el, i, side) => Object.assign(el.style, look(i, side));
+      const warm = (i) => { if (i >= 0 && i < total()) new Image().src = url(single.matches ? pages[i] >> 1 : i); };
+
+      const build = () => {
+        book.classList.toggle("one", single.matches);
+        book.innerHTML = `<i class="pg l"></i><i class="pg r"></i><div class="leaf" hidden><i class="face front"></i><i class="face back"></i></div>`;
+        show();
+      };
+      const show = () => {
+        const [l, r] = book.querySelectorAll(".pg");
+        if (single.matches) { paint(l, at, 0); r.hidden = true; l.classList.add("whole"); }
+        else { paint(l, at, 0); paint(r, at, 1); r.hidden = false; l.classList.remove("whole"); }
+        count.textContent = single.matches ? `Page ${at + 1} of ${total()}` : `Spread ${at + 1} of ${total()}`;
+        // on its own the first or last page sits in the middle of the screen; opened, the book is centred as a pair
+        book.classList.toggle("solo", alone(at));
+        l.style.visibility = alone(at) ? "hidden" : "";
+        book.style.transform = alone(at) ? "translateX(-25%)" : "";
+        prev.disabled = at === 0;
+        next.disabled = at === total() - 1;
+        warm(at + 1); warm(at - 1);
+      };
+
+      const turn = (dir) => {
+        const to = at + dir;
+        if (busy || to < 0 || to >= total()) return;
+        if (calm) { at = to; show(); return; }
+        busy = true;
+        const [l, r] = book.querySelectorAll(".pg");
+        l.style.visibility = "";
+        const leaf = book.querySelector(".leaf");
+        const [front, back] = leaf.children;
+        const done = () => {
+          clearTimeout(timer);
+          leaf.removeEventListener("transitionend", ended);
+          at = to;
+          leaf.hidden = true;
+          leaf.className = "leaf";
+          leaf.style.transition = "none";
+          leaf.style.transform = "";
+          leaf.style.opacity = "";
+          void leaf.offsetWidth;
+          leaf.style.transition = "";
+          show();
+          busy = false;
+        };
+        const ended = (e) => { if (e.target === leaf && e.propertyName === "transform") done(); };
+        if (single.matches) {
+          // one page lifts away like a turning leaf; or, going back, the earlier page comes down over the current one
+          leaf.className = `leaf one ${dir > 0 ? "fwd" : "back"}`;
+          paint(l, dir > 0 ? to : at, 0);
+          paint(front, dir > 0 ? at : to, 0);
+          leaf.style.transition = "none";
+          leaf.style.transform = dir > 0 ? "rotateY(0deg)" : "rotateY(-100deg)";
+          leaf.style.opacity = dir > 0 ? "1" : "0";
+          leaf.hidden = false;
+          void leaf.offsetWidth;
+          leaf.style.transition = "";
+          leaf.style.transform = dir > 0 ? "rotateY(-100deg)" : "rotateY(0deg)";
+          leaf.style.opacity = dir > 0 ? "0" : "1";
+        } else {
+          // forward: the right page swings over to become the next left page. Back: the left page swings the other way.
+          paint(l, dir > 0 ? at : to, 0);
+          paint(r, dir > 0 ? to : at, 1);
+          leaf.className = `leaf ${dir > 0 ? "right" : "left"}`;
+          paint(front, at, dir > 0 ? 1 : 0);
+          paint(back, to, dir > 0 ? 0 : 1);
+          if (dir > 0 && to === spreads - 1) paint(back, at, 0);
+          leaf.style.transition = "none";
+          leaf.style.transform = "rotateY(0deg)";
+          leaf.hidden = false;
+          void leaf.offsetWidth;
+          leaf.style.transition = "";
+          leaf.style.transform = `rotateY(${dir > 0 ? -180 : 180}deg)`;
+          book.classList.remove("solo");
+          book.style.transform = alone(to) ? "translateX(-25%)" : "";
+        }
+        leaf.addEventListener("transitionend", ended);
+        timer = setTimeout(done, 1300);
+      };
+
+      const click = (e) => {
+        if (e.target.closest(".turn")) return;
+        const box = book.getBoundingClientRect();
+        if (e.clientY < box.top || e.clientY > box.bottom) return;
+        if (e.clientX >= box.left && e.clientX <= box.right) turn(e.clientX < box.left + box.width / 2 && !single.matches ? -1 : 1);
+      };
+      const key = (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === "ArrowRight" || e.key === "PageDown") turn(1);
+        else if (e.key === "ArrowLeft" || e.key === "PageUp") turn(-1);
+      };
+      let from = null;
+      const down = (e) => (from = e.clientX);
+      const up = (e) => {
+        if (from !== null && Math.abs(e.clientX - from) > 40) { turn(e.clientX < from ? 1 : -1); from = null; return false; }
+        from = null;
+        return true;
+      };
+      const tap = (e) => { if (up(e) && !e.target.closest(".turn")) click(e); };
+      prev.addEventListener("click", () => turn(-1));
+      next.addEventListener("click", () => turn(1));
+      book.addEventListener("pointerdown", down);
+      book.addEventListener("pointerup", tap);
+      addEventListener("keydown", key);
+      // turning a phone changes between spreads and single pages: keep roughly the same place in the book
+      let wasSingle = single.matches;
+      const reshape = () => {
+        if (wasSingle === single.matches) return;
+        at = single.matches ? Math.max(0, pages.includes(at * 2) ? pages.indexOf(at * 2) : pages.indexOf(at * 2 + 1)) : Math.floor(pages[at] / 2);
+        wasSingle = single.matches;
+        busy = false;
+        build();
+      };
+      single.addEventListener("change", reshape);
+      build();
+      return () => {
+        clearTimeout(timer);
+        removeEventListener("keydown", key);
+        single.removeEventListener("change", reshape);
+      };
     },
   });
 });

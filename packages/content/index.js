@@ -6,8 +6,10 @@ export const site = {
   year: 2026,
   tagline: ["Looks,", "stories &", "graphics."],
   contact: {
-    email: "hello@example.com",
-    instagram: "@yourhandle",
+    email: "sanyakalra99@gmail.com",
+    phone: "+91 9548502995",
+    instagram: "@sanyaisworking",
+    instagramUrl: "https://www.instagram.com/sanyaisworking",
     city: "Your city",
   },
 };
@@ -269,7 +271,27 @@ export const writing = {
         ],
               },
       kind: "Feature", summary: "add a one-line summary of the piece", publication: "Publication name", date: "Month Year", readTime: "5 min read", dek: "Add the standfirst here: one or two sentences that tell the reader why this piece matters.", body: sampleBody },
-    { slug: "fashion-2-0", title: "Fashion 2.0", kind: "Essay", summary: "add a one-line summary of the piece", publication: "Publication name", date: "Month Year", readTime: "8 min read", dek: "Add the standfirst here: one or two sentences that tell the reader why this piece matters.", body: sampleBody },
+    { slug: "fashion-2-0", title: "Fashion 2.0", kind: "Essay",
+      // A website project: the picture of the site, what it is, and the vision behind it.
+      site: {
+        image: "/fashion/website-preview-v3.jpg",
+        alt: "Preview of the FASHION 2.0 website: a pink and yellow digital fashion publication",
+        label: "An independent digital fashion and technology startup",
+        about: [
+          "FASHION 2.0 is a futuristic digital fashion publication dedicated to exploring and showcasing what fashion could look like in the future. It focuses on the intersection of fashion, technology, creativity and innovation, covering futuristic fashion campaigns, experimental collections, digital couture, AI-generated fashion concepts, virtual fashion, 3D garments, smart textiles and immersive fashion experiences. Through visually driven content, it explores how emerging technologies and creative experimentation are transforming the way fashion is imagined, designed, presented and experienced.",
+          "Through fashion editorials, campaign features, designer interviews, creative showcases and industry research, FASHION 2.0 highlights innovative brands, emerging designers and experimental concepts that challenge conventional fashion. Beyond showcasing futuristic aesthetics, the publication also investigates the impact of these developments on creativity, sustainability, digital identity, intellectual property and the future of the fashion industry. It aims to create a space where fashion meets imagination and technology, documenting and envisioning the next era of fashion.",
+        ],
+        // the Vision slide itself; the lines below are its text, for screen readers
+        visionImage: "/fashion/vision-slide.jpg",
+        vision: [
+          "To become a leading futuristic fashion digital publication.",
+          "To showcase innovative fashion campaigns, experimental designs and futuristic collections.",
+          "To explore the intersection of fashion, technology, creativity and innovation.",
+          "To highlight emerging designers, digital artists and fashion innovators.",
+          "To inspire new ways of imagining, presenting and experiencing fashion.",
+          "To push creative boundaries and redefine the future of the fashion industry.",
+        ],
+      }, summary: "add a one-line summary of the piece", publication: "Publication name", date: "Month Year", readTime: "8 min read", dek: "Add the standfirst here: one or two sentences that tell the reader why this piece matters.", body: sampleBody },
   ],
 };
 
@@ -285,8 +307,9 @@ export const design = {
         { title: "Packaging", tag: "2024", variant: "v3" },
       ] },
     { slug: "book-design", title: "Book design",
-      // the film in apps/web/public/videos (a space in the name is written %20)
-      video: "/videos/SANYA%20KALRA.mp4",
+      // the book as double-page spreads: apps/web/public/book/spread-01.jpg, spread-02.jpg, ...
+      // skip: spreads left out of the book, by number in the PDF
+      book: { folder: "/book/spread-", spreads: 43, skip: [3] },
       blurb: "Covers and layouts", lead: "Covers, spreads and typesetting.", variant: "v4",
       items: [
         { title: "Cover 01", tag: "Fiction", variant: "v4" },

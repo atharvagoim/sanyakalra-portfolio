@@ -276,3 +276,74 @@ body.is-deck main{padding:0}
 /* sit each object in the middle of its square */
 .it.disc .ic,.it.disc .sh{margin-top:-2cqw}
 .it.type .ic,.it.type .sh{margin-top:-.8cqw}
+
+/* phones: Styling, Writing and Design stand one above the other */
+@media(max-width:700px){
+  .s-icons{aspect-ratio:auto;height:auto;display:flex;flex-direction:column;align-items:center;padding:6cqw 0 2cqw}
+  .it{position:relative;left:auto;top:auto;flex:none;transform:scale(2.5);transform-origin:50% 50%;margin:34cqw 0}
+  .it:active{transform:scale(2.4)}
+}
+
+/* ===== writing page on phones: three tall folders that fill the screen ===== */
+.m-folders{display:none}
+@media(max-width:700px){
+  .folders-page{background:#2c0d12;justify-content:flex-start}
+  .folders-page .s-folders{display:none}
+  .folders-page .back{top:max(16px,env(safe-area-inset-top))}
+  .m-folders{display:flex;flex-direction:column;flex:1;min-height:calc(100svh - 80px);margin-top:80px;line-height:normal}
+  .m-folders a{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .8 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    position:relative;isolation:isolate;flex:1 1 0;min-height:clamp(118px,19svh,190px);margin-top:-26px;padding:0 clamp(18px,6vw,28px) calc(clamp(14px,3svh,22px) + 62px);
+    display:flex;align-items:flex-end;justify-content:space-between;border-radius:24px 24px 0 0;color:#f3d9c4;text-decoration:none;
+    background:var(--grain),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 38%,rgba(0,0,0,.16)),var(--c);
+    box-shadow:0 -10px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,235,225,.3);
+    transition:filter .2s,transform .2s;-webkit-tap-highlight-color:transparent;animation:foldersUp .8s cubic-bezier(.2,.8,.2,1) both}
+  .m-folders a:first-child{margin-top:38px;--c:#47192a}
+  .m-folders a:nth-child(2){--c:#642a3b;animation-delay:.1s}
+  .m-folders a:nth-child(3){--c:#8a3d4e;animation-delay:.2s;padding-bottom:calc(clamp(14px,3svh,22px) + env(safe-area-inset-bottom))}
+  .m-folders a:nth-child(2){z-index:2}.m-folders a:nth-child(3){z-index:3}
+  /* the tab, with curved shoulders where it meets the folder */
+  .m-folders span{position:absolute;top:-38px;left:7%;margin-left:14px;padding:11px 24px 9px;border-radius:15px 15px 0 0;background:var(--c);
+    font:500 clamp(16px,4.6vw,19px)/1.2 "Lexend",var(--body);letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,235,225,.3)}
+  .m-folders span::before,.m-folders span::after{content:"";position:absolute;bottom:0;width:14px;height:14px}
+  .m-folders span::before{left:-14px;background:radial-gradient(circle at 0 0,transparent 13.5px,var(--c) 14px)}
+  .m-folders span::after{right:-14px;background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--c) 14px)}
+  .m-folders a:nth-child(2) span{left:auto;right:7%;margin-left:0;margin-right:14px}
+  .m-folders b{font:300 clamp(34px,10vw,46px)/1 "Lexend",var(--body);letter-spacing:-.02em;opacity:.45}
+  .m-folders em{font:500 13px/1 "Lexend",var(--body);font-style:normal;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border:1px solid rgba(243,217,196,.5);border-radius:99px}
+  .m-folders a:active{filter:brightness(1.16);transform:translateY(-4px)}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.m-folders a{animation:none}}
+
+/* ===== home page: the contact section at the end ===== */
+.s-contact{aspect-ratio:auto;min-height:62cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:9cqw 6cqw;text-align:center;line-height:normal;color:#fff}
+.s-contact h2{margin:0 0 6cqw;font:600 4.4cqw/1.1 "Lexend",var(--body);letter-spacing:-.01em;color:#fff}
+.cts{display:flex;justify-content:center;gap:5cqw;width:100%}
+.ct{flex:1 1 0;max-width:30cqw;display:flex;flex-direction:column;align-items:center;gap:1.4cqw;color:#fff;text-decoration:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ct i{display:grid;place-items:center;width:9cqw;aspect-ratio:1;border:1px solid #fff;transition:background .3s}
+.ct svg{width:46%;height:46%}
+.ct span{margin-top:.8cqw;font:600 1.1cqw/1 "Lexend",var(--body);letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.ct b{font:500 1.9cqw/1.3 "Lexend",var(--body);overflow-wrap:anywhere}
+.ct:hover{transform:translateY(-.6cqw)}
+.ct:hover i{background:rgba(255,255,255,.1)}
+.ct:focus-visible{outline:2px solid #fff;outline-offset:1cqw}
+@media(max-width:700px){
+  .s-contact{min-height:0;padding:20cqw 6cqw 24cqw}
+  .s-contact h2{font-size:9cqw;margin-bottom:14cqw}
+  .cts{flex-direction:column;align-items:center;gap:13cqw}
+  .ct{max-width:none;gap:3.4cqw}
+  .ct i{width:24cqw}
+  .ct span{font-size:3cqw;margin-top:1cqw}
+  .ct b{font-size:5cqw}
+}
+
+/* less empty space between the three sections and the contact section */
+@media(min-width:701px){
+  .s-icons{aspect-ratio:auto;height:43cqw}
+  .s-contact{min-height:0;padding:2cqw 6cqw 10cqw}
+  .s-contact h2{margin-bottom:5cqw}
+}
+@media(max-width:700px){
+  .s-icons{padding-bottom:0}
+  .it:last-child{margin-bottom:18cqw}
+  .s-contact{padding-top:6cqw}
+}

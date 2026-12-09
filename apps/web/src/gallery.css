@@ -311,8 +311,8 @@ body.is-gallery main { padding: 0; }
   .gx-binder .gx-spread:not(.gx-album) > :nth-child(8) { left: 78.5%; top: 50%; width: 15.5%; }
   .gx-binder .gx-spread:not(.gx-album) > :nth-child(9) { left: 69%; top: 35%; width: 14.5%; }
   /* keep the prints clear of the centre fold */
-  .gx-binder .gx-page:first-child { padding: 3% 11% 3% 7%; }
-  .gx-binder .gx-page:nth-child(2) { padding: 3% 7% 3% 11%; }
+  .gx-binder .gx-page.l { padding: 3% 11% 3% 7%; }
+  .gx-binder .gx-page.r { padding: 3% 7% 3% 11%; }
   .gx-binder .gx-page img { width: 44%; }
   .gx-binder .gx-page.n2 img { width: 46%; }
   .gx-binder .gx-page.n1 img { width: 70%; }
@@ -351,13 +351,6 @@ body.is-gallery main { padding: 0; }
   .gx-side button { position: static; }
 }
 
-/* ---- Book design: one film ---- */
-#p-book-design { max-width: none; padding: 0; margin: 0; }
-.gx-film { position: relative; min-height: 100svh; padding: 64px 0 48px; text-align: center; color: #f4efe6; }
-.gx-film h1 { font-size: clamp(36px, 5vw, 60px); margin: 0 0 32px; }
-.gx-film video { display: block; width: 100%; height: auto; margin: 0; background: #000; box-shadow: 0 18px 50px rgb(0 0 0 / .45); }
-.gx-film video[hidden], .gx-film p[hidden] { display: none; }
-.gx-film p { margin: 80px auto; max-width: none; font: 500 15px/1.6 Inter, sans-serif; opacity: .75; }
 
 /* ---- Design: three sections, matching the home page ---- */
 #p-design { max-width: none; padding: 0; margin: 0; }
@@ -407,4 +400,142 @@ body.is-gallery main { padding: 0; }
   .gx-carousel { width: calc(100% - 92px); margin: 0 auto; }
   .gx-design .gx-arrow { right: 0; width: 40px; }
   .gx-design .gx-box.gx-dots { left: 12px; }
+}
+
+/* ---- Fashion 2.0: the website, then about and vision ---- */
+#p-fashion-2-0 { max-width: none; padding: 0; margin: 0; }
+.gx-site { position: relative; min-height: 100svh; padding: 56px max(20px, 4vw) 96px; text-align: center; color: #f4efe6; }
+.gx-site h1 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.1; margin: 0 0 12px; }
+.gx-site .label { margin: 0 auto 48px; max-width: none; font: 600 12px/1.5 Inter, sans-serif; letter-spacing: .22em; text-transform: uppercase; opacity: .75; }
+.gx-site .gx-vision { max-width: none; width: min(100%, 1280px); }
+.gx-vision img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 22px 50px rgb(0 0 0 / .5); }
+.gx-site section { max-width: 760px; margin: 112px auto 0; text-align: left; }
+.gx-site h2 { margin: 0 0 28px; text-align: center; font: 600 12px/1 Inter, sans-serif; letter-spacing: .22em; text-transform: uppercase; opacity: .75; }
+.gx-site .gx-story p { max-width: none; margin: 0 0 22px; font: 300 18px/1.8 "Newsreader", Georgia, serif; }
+@media (max-width: 700px) { .gx-site { padding-top: 68px; } .gx-site section { margin-top: 80px; } .gx-site .about p { font-size: 17px; } }
+
+/* Design: no frame round the objects; they stand on the burgundy */
+.gx-square { border: 0; overflow: visible; }
+.gx-sections a:hover .gx-square { background: none; }
+.gx-square img { max-width: 92%; max-height: 92%; }
+.gx-sections .graphic-design img { max-width: 78%; max-height: 92%; }
+.gx-sections .book-design img { max-width: 100%; }
+.gx-sections .tshirt-design img { max-width: 92%; max-height: 92%; }
+.gx-sections a:focus-visible .gx-square { outline: none; }
+.gx-sections a:focus-visible b { text-decoration: underline; text-underline-offset: .3em; }
+
+/* the Design objects, a little smaller */
+.gx-square img { max-width: 76%; max-height: 76%; }
+.gx-sections .graphic-design img { max-width: 64%; max-height: 76%; }
+.gx-sections .book-design img { max-width: 84%; }
+.gx-sections .tshirt-design img { max-width: 76%; max-height: 76%; }
+
+/* the Fashion 2.0 site in a browser window you can scroll, drag and zoom */
+.gx-browser { width: min(100%, 740px); margin: 0 auto; border-radius: 14px; overflow: hidden; background: #1c1c1e; box-shadow: 0 22px 50px rgb(0 0 0 / .5); }
+.gx-browser .bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #2b2b2e; }
+.gx-browser .bar i { width: 11px; height: 11px; border-radius: 50%; background: #5a5a5e; }
+.gx-browser .bar i:nth-child(1) { background: #ff5f57; } .gx-browser .bar i:nth-child(2) { background: #febc2e; } .gx-browser .bar i:nth-child(3) { background: #28c840; }
+.gx-browser .bar span { flex: 1; margin: 0 10px; padding: 5px 12px; border-radius: 99px; background: #1c1c1e; color: #b9b9be; font: 500 12px/1.2 Inter, sans-serif; text-align: left; }
+.gx-browser .bar button { border: 0; border-radius: 99px; padding: 6px 13px; background: #f4efe6; color: #560b21; font: 600 12px/1 Inter, sans-serif; cursor: pointer; }
+.gx-browser .view { height: min(72svh, 760px); overflow: auto; overscroll-behavior: contain; cursor: grab; scrollbar-width: thin; scrollbar-color: #d94a98 #2b2b2e; }
+.gx-browser .view:active { cursor: grabbing; }
+.gx-browser .view img { display: block; width: 100%; max-width: none; height: auto; transition: width .3s ease; user-select: none; -webkit-user-drag: none; }
+.gx-browser .view.zoomed img { width: 150%; }
+.gx-browser .hint { margin: 0; padding: 9px 12px; background: #2b2b2e; color: #b9b9be; font: 500 12px/1.3 Inter, sans-serif; text-align: center; max-width: none; }
+@media (max-width: 700px) { .gx-browser .view { height: 66svh; } .gx-browser .bar span { display: none; } .gx-browser .bar button { margin-left: auto; } }
+
+/* graphic design on phones: previous and next sit in a row under the posters */
+@media (max-width: 700px) and (orientation: portrait) {
+  .gx-gallery { padding-bottom: 72px; }
+  .gx-design .gx-arrow { top: auto; bottom: 4px; width: 48px; z-index: 8; }
+  .gx-design .gx-arrow.left { top: auto; left: calc(50% - 56px); right: auto; }
+  .gx-design .gx-arrow.right { top: auto; left: calc(50% + 8px); right: auto; }
+  .gx-design .gx-arrow svg { rotate: 0deg; }
+  .gx-carousel { width: calc(100% - 72px); }
+}
+
+/* both arrows are always the same perfect circle */
+.gx-arrow, .gx-design .gx-arrow, .gx-design .gx-arrow.left, .gx-design .gx-arrow.right { box-sizing: border-box; flex: none; min-width: 0; padding: 0; aspect-ratio: 1 / 1; border-radius: 50%; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .gx-design .gx-arrow, .gx-design .gx-arrow.left, .gx-design .gx-arrow.right { width: 48px; height: 48px; }
+}
+
+/* ---- Book design: a double-page book whose pages turn ---- */
+#p-book-design { max-width: none; padding: 0; margin: 0; }
+.gx-flip { position: relative; min-height: 100svh; padding: 56px 12px 40px; text-align: center; color: #f4efe6; }
+.gx-flip h1 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.1; margin: 0 0 28px; }
+.gx-flip .stage { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.gx-flip .book { position: relative; flex: 1; max-width: min(1400px, (100svh - 190px) * 2); aspect-ratio: 2 / 1; perspective: 2600px; outline: none; cursor: pointer; filter: drop-shadow(0 24px 30px rgb(0 0 0 / .55)); transition: transform 1s cubic-bezier(.55, .05, .25, 1); }
+.gx-flip .book.solo::after { display: none; }
+.gx-flip .book.one { background: #f4f0e8; aspect-ratio: 1 / 1; max-width: min(100%, 100svh - 230px); perspective: 1800px; }
+.gx-flip .pg, .gx-flip .face { position: absolute; top: 0; height: 100%; background-size: 200% 100%; background-repeat: no-repeat; background-color: #f4f0e8; }
+.gx-flip .pg { width: 50%; }
+.gx-flip .pg.l { left: 0; }
+.gx-flip .pg.r { left: 50%; }
+.gx-flip .pg.whole { width: 100%; }
+.gx-flip .pg[hidden] { display: none; }
+/* a soft crease down the middle, like the gutter of a real book */
+.gx-flip .book:not(.one)::after { content: ""; position: absolute; z-index: 1; inset: 0 47% 0 47%; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(0 0 0 / .16) 48%, rgb(0 0 0 / .2) 50%, rgb(0 0 0 / .16) 52%, transparent); }
+.gx-flip .leaf { position: absolute; z-index: 3; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.55, .05, .25, 1), opacity 1s ease; will-change: transform; }
+.gx-flip .leaf[hidden] { display: none; }
+.gx-flip .leaf.right { left: 50%; transform-origin: 0 50%; }
+.gx-flip .leaf.left { left: 0; transform-origin: 100% 50%; }
+.gx-flip .leaf .face { left: 0; width: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.gx-flip .leaf .back { transform: rotateY(180deg); }
+/* the leaf darkens a little as it passes upright, then catches the light again */
+.gx-flip .leaf .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(0 0 0 / .45), rgb(0 0 0 / 0) 70%); opacity: 0; animation: gx-shade 1s ease-in-out; }
+.gx-flip .leaf.left .face::after { background: linear-gradient(270deg, rgb(0 0 0 / .45), rgb(0 0 0 / 0) 70%); }
+@keyframes gx-shade { 50% { opacity: 1; } }
+/* single page, for phones held upright */
+.gx-flip .leaf.one { left: 0; width: 100%; transform-origin: 0 50%; transition: transform .8s cubic-bezier(.55, .05, .25, 1), opacity .8s ease; }
+.gx-flip .leaf.one .back { display: none; }
+.gx-flip .leaf.one.back { z-index: 4; }
+.gx-flip .turn { flex: none; width: 48px; height: 48px; padding: 0 0 4px; border: 0; border-radius: 50%; background: #f4efe6; color: #560b21; font: 600 28px/1 Inter, sans-serif; cursor: pointer; box-shadow: 0 4px 18px rgb(0 0 0 / .35); transition: scale .2s, opacity .2s; }
+.gx-flip .turn:hover:not(:disabled) { scale: 1.1; }
+.gx-flip .turn:disabled { opacity: .25; cursor: default; }
+.gx-flip .count { margin: 24px 0 0; max-width: none; font: 600 12px/1 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+@media (max-width: 700px) {
+  .gx-flip { padding: 68px 8px 32px; }
+  .gx-flip .stage { flex-wrap: wrap; gap: 20px 16px; }
+  .gx-flip .book { order: 1; flex-basis: 100%; }
+  .gx-flip .turn { order: 2; }
+  .gx-flip .stage .turn.prev { margin-left: auto; }
+  .gx-flip .stage .turn.next { margin-right: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .gx-flip .leaf .face::after { animation: none; } }
+
+/* ---- the styling book: spreads sit on top of each other, and a page turns between them ---- */
+.gx-count { margin: 18px 0 0; max-width: none; text-align: center; font: 600 12px/1 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+.gx-count:empty { display: none; }
+@media (min-width: 701px) {
+  .gx-binder .gx-pages { position: relative; display: grid; perspective: 2600px; }
+  .gx-binder .gx-pages > .gx-spread { grid-area: 1 / 1; }
+  .gx-binder .gx-pages > .gx-spread:not(.on) { visibility: hidden; pointer-events: none; }
+  .gx-leaf { position: absolute; z-index: 6; top: 0; width: 50%; height: 100%; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.55, .05, .25, 1); pointer-events: none; will-change: transform; }
+  .gx-leaf.right { left: 50%; transform-origin: 0 50%; }
+  .gx-leaf.left { left: 0; transform-origin: 100% 50%; }
+  .gx-leaf.right.go { transform: rotateY(-180deg); }
+  .gx-leaf.left.go { transform: rotateY(180deg); }
+  /* each side of the leaf is one page, cut to the shape of the notebook's page */
+  .gx-leaf .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: linear-gradient(90deg, #f1efeb, #fbfaf8 18%, #f4f3f0); }
+  .gx-leaf .face > .gx-page { width: 100%; height: 100%; }
+  .gx-leaf.right .front, .gx-leaf.left .back { clip-path: inset(1.5% 4.4% 2.2% 0 round 0 26px 26px 0); }
+  .gx-leaf.left .front, .gx-leaf.right .back { clip-path: inset(1.5% 0 2.2% 4.4% round 26px 0 0 26px); }
+  .gx-leaf .back { transform: rotateY(180deg); }
+  .gx-leaf .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(0 0 0 / .4), rgb(0 0 0 / 0) 70%); opacity: 0; animation: gx-shade 1s ease-in-out; }
+  .gx-leaf.left .face::after { background: linear-gradient(270deg, rgb(0 0 0 / .4), rgb(0 0 0 / 0) 70%); }
+}
+@media (max-width: 700px) { .gx-leaf { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gx-leaf .face::after { animation: none; } }
+
+/* a smoother turn: the leaf is sized by script, stays on its own layer, and eases in and out more gently */
+@media (min-width: 701px) {
+  .gx-leaf { top: auto; width: auto; height: auto; transition: transform 1.15s cubic-bezier(.45, .02, .25, 1); transform: rotateY(0deg) translateZ(0); backface-visibility: hidden; -webkit-font-smoothing: antialiased; contain: layout style; }
+  .gx-leaf.right.go { transform: rotateY(-180deg) translateZ(0); }
+  .gx-leaf.left.go { transform: rotateY(180deg) translateZ(0); }
+  .gx-leaf .face { transform-style: flat; }
+  .gx-leaf .back { transform: rotateY(180deg); }
+  .gx-leaf .face::after { animation-duration: 1.15s; }
+  .gx-leaf .face .gx-page img { transition: none; will-change: auto; }
+  .gx-binder .gx-pages > .gx-spread { backface-visibility: hidden; }
 }
