@@ -151,9 +151,9 @@ const routes = {
       <section class="slide s-contact" aria-label="Contact">
         <h2>Contact</h2>
         <div class="cts">
-          <a class="ct" href="tel:${site.contact.phone.replace(/\s/g, "")}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></i><span>Call</span><b>${esc(site.contact.phone)}</b></a>
-          <a class="ct" href="mailto:${esc(site.contact.email)}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></i><span>Email</span><b>${esc(site.contact.email)}</b></a>
-          <a class="ct" href="${esc(site.contact.instagramUrl)}" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="#fff"/></svg></i><span>Instagram</span><b>${esc(site.contact.instagram)}</b></a>
+          <a class="ct" href="tel:${site.contact.phone.replace(/\s/g, "")}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></i><span>Call</span><b>${esc(site.contact.phone)}</b></a>
+          <a class="ct" href="mailto:${esc(site.contact.email)}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></i><span>Email</span><b>${esc(site.contact.email)}</b></a>
+          <a class="ct" href="${esc(site.contact.instagramUrl)}" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="#f4efe6"/></svg></i><span>Instagram</span><b>${esc(site.contact.instagram)}</b></a>
         </div>
       </section>
     </div>`,

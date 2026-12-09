@@ -347,3 +347,11 @@ body.is-deck main{padding:0}
   .it:last-child{margin-bottom:46cqw}
   .s-contact{padding-top:4cqw}
 }
+
+/* contact: a little more room above it, and off-white icons */
+@media(min-width:701px){ .s-icons{height:47cqw} .s-contact{padding-top:7cqw} }
+@media(max-width:700px){ .it:last-child{margin-bottom:58cqw} .s-contact{padding-top:12cqw} }
+.s-contact .ct,.s-contact .ct b{color:#f4efe6}
+.ct i{border-color:#f4efe6}
+.ct:hover i{background:rgba(244,239,230,.1)}
+.ct:focus-visible{outline-color:#f4efe6}
