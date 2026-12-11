@@ -282,7 +282,7 @@ export const writing = {
           "Through fashion editorials, campaign features, designer interviews, creative showcases and industry research, FASHION 2.0 highlights innovative brands, emerging designers and experimental concepts that challenge conventional fashion. Beyond showcasing futuristic aesthetics, the publication also investigates the impact of these developments on creativity, sustainability, digital identity, intellectual property and the future of the fashion industry. It aims to create a space where fashion meets imagination and technology, documenting and envisioning the next era of fashion.",
         ],
         // the Vision slide itself; the lines below are its text, for screen readers
-        visionImage: "/fashion/vision-slide.jpg",
+        visionImage: "/fashion/vision-slide-v2.jpg",
         vision: [
           "To become a leading futuristic fashion digital publication.",
           "To showcase innovative fashion campaigns, experimental designs and futuristic collections.",
@@ -309,7 +309,11 @@ export const design = {
     { slug: "book-design", title: "Book design",
       // the book as double-page spreads: apps/web/public/book/spread-01.jpg, spread-02.jpg, ...
       // skip: spreads left out of the book, by number in the PDF
-      book: { folder: "/book/spread-", spreads: 43, skip: [3] },
+      books: [
+        { slug: "next-lahar", title: "NEXT लहर", cover: "/book/cover.jpg", book: { folder: "/book/spread-", spreads: 43, skip: [3] } },
+        // Fashion Zeitgeist trend report: apps/web/public/trend/spread-01.jpg ... (A4 pages, two to a spread)
+        { slug: "trend-report", title: "Trend report", cover: "/trend/cover.jpg", book: { folder: "/trend/spread-", spreads: 6, page: [1237, 1750] } },
+      ],
       blurb: "Covers and layouts", lead: "Covers, spreads and typesetting.", variant: "v4",
       items: [
         { title: "Cover 01", tag: "Fiction", variant: "v4" },

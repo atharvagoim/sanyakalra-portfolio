@@ -149,7 +149,7 @@ const routes = {
         <a class="it disc" href="#design" style="--l:65.1cqw"><i class="mk sh" style="background-image:url(/home/vinyl-shadow.jpg);-webkit-mask-image:url(/home/vinyl-shadow-mask.png);mask-image:url(/home/vinyl-shadow-mask.png)"></i><i class="mk ic" style="background-image:url(/home/vinyl.jpg);-webkit-mask-image:url(/home/vinyl-mask.png);mask-image:url(/home/vinyl-mask.png)"></i><span>Design</span></a>
       </nav>
       <section class="slide s-contact" aria-label="Contact">
-        <h2>Contact</h2>
+        <h2>Contact me</h2>
         <div class="cts">
           <a class="ct" href="tel:${site.contact.phone.replace(/\s/g, "")}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></i><span>Call</span><b>${esc(site.contact.phone)}</b></a>
           <a class="ct" href="mailto:${esc(site.contact.email)}"><i><svg viewBox="0 0 24 24" fill="none" stroke="#f4efe6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></i><span>Email</span><b>${esc(site.contact.email)}</b></a>
@@ -160,9 +160,9 @@ const routes = {
   }),
 
   about: () => ({
-    title: "About",
+    title: "About me",
     html: `${crumbs([["Portfolio", "#home"], ["About"]])}
-      <div class="about"><div><div class="kicker">About</div><h1>${esc(about.headline)}</h1><div class="portrait" role="img" aria-label="Placeholder for a portrait">Portrait</div></div>
+      <div class="about"><div><div class="kicker">About me</div><h1>${esc(about.headline)}</h1><div class="portrait" role="img" aria-label="Placeholder for a portrait">Portrait</div></div>
       <div class="copy">${about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
       <dl class="facts">${about.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       ${note("Sample bio. Replace with your own story, degree and experience.")}</div></div>
@@ -419,9 +419,9 @@ const routes = {
   },
 
   contact: () => ({
-    title: "Contact",
+    title: "Contact me",
     html: `${crumbs([["Portfolio", "#home"], ["About", "#about"], ["Contact"]])}
-      <div class="contact"><div class="kicker">Contact</div><h1>Let's work together.</h1>
+      <div class="contact"><div class="kicker">Contact me</div><h1>Let's work together.</h1>
       <div class="list">
         <div class="row"><span>Email</span><b id="mail">${esc(site.contact.email)}</b><button class="btn" id="copy" type="button">Copy</button></div>
         <div class="row"><span>Phone</span><b>${esc(site.contact.phone)}</b><span></span></div>
@@ -599,22 +599,39 @@ design.disciplines.forEach((d, i) => {
 });
 
 // A discipline with a book shows it as a double-page book whose pages turn.
-design.disciplines.filter((d) => d.book).forEach((d) => {
+const bookShelf = design.disciplines.find((d) => d.books);
+routes[bookShelf.slug] = () => ({
+  title: bookShelf.title,
+  nav: "sections",
+  gallery: true,
+  html: `<div class="gx-sections gx-shelf">
+    <a class="gx-back" href="#design">Back</a>
+    <h1>${esc(bookShelf.title)}</h1>
+    <nav aria-label="${esc(bookShelf.title)}">${bookShelf.books.map((b) => `<a href="#${b.slug}">
+      <span class="gx-square"><img src="${esc(b.cover)}" alt=""></span>
+      <b>${esc(b.title)}</b>
+    </a>`).join("")}</nav>
+  </div>`,
+});
+
+bookShelf.books.forEach((d) => {
   const { folder, skip = [] } = d.book;
   // the spreads that stay in the book, as numbers in the PDF (counted from 0)
   const order = Array.from({ length: d.book.spreads }, (_, n) => n).filter((n) => !skip.includes(n + 1));
   const spreads = order.length;
+  // a book whose pages are not square says how big a page is; the shelf default is a 2:1 spread
+  const bookShape = d.book.page ? `--spread:${d.book.page[0] * 2} / ${d.book.page[1]};--w:${(d.book.page[0] * 2) / d.book.page[1]};--one:${d.book.page[0]} / ${d.book.page[1]};--onew:${d.book.page[0] / d.book.page[1]}` : "";
   const url = (n) => `${folder}${String(order[n] + 1).padStart(2, "0")}.jpg`;
   routes[d.slug] = () => ({
     title: d.title,
     nav: "sections",
     gallery: true,
     html: `<div class="gx-flip">
-      <a class="gx-back" href="#design">Back</a>
+      <a class="gx-back" href="#${bookShelf.slug}">Back</a>
       <h1>${esc(d.title)}</h1>
       <div class="stage">
         <button type="button" class="turn prev" aria-label="Previous pages">‹</button>
-        <div class="book" tabindex="0" role="group" aria-label="${esc(d.title)}: press the arrow keys, or click or swipe, to turn the pages"></div>
+        <div class="book" style="${bookShape}" tabindex="0" role="group" aria-label="${esc(d.title)}: press the arrow keys, or click or swipe, to turn the pages"></div>
         <button type="button" class="turn next" aria-label="Next pages">›</button>
       </div>
       <p class="count"></p>
@@ -680,6 +697,8 @@ design.disciplines.filter((d) => d.book).forEach((d) => {
           leaf.style.transition = "none";
           leaf.style.transform = "";
           leaf.style.opacity = "";
+          l.style.transition = "";
+          l.style.opacity = "";
           void leaf.offsetWidth;
           leaf.style.transition = "";
           show();
@@ -701,18 +720,28 @@ design.disciplines.filter((d) => d.book).forEach((d) => {
           leaf.style.opacity = dir > 0 ? "0" : "1";
         } else {
           // forward: the right page swings over to become the next left page. Back: the left page swings the other way.
+          const blank = { backgroundImage: "none" };
+          const opens = dir > 0 && at === 0, shuts = dir > 0 && to === spreads - 1, closes = dir < 0 && to === 0;
           paint(l, dir > 0 ? at : to, 0);
           paint(r, dir > 0 ? to : at, 1);
           leaf.className = `leaf ${dir > 0 ? "right" : "left"}`;
           paint(front, at, dir > 0 ? 1 : 0);
           paint(back, to, dir > 0 ? 0 : 1);
-          if (dir > 0 && to === spreads - 1) paint(back, at, 0);
+          // opening or closing the book there is nothing on the left but the swinging leaf: no page shows early or pops away
+          if (opens || closes) l.style.visibility = "hidden";
+          // shutting the book: the leaf lands as blank paper beside the back cover and fades, instead of popping away
+          if (shuts) { Object.assign(back.style, blank); leaf.style.opacity = "1"; l.style.opacity = "1"; }
           leaf.style.transition = "none";
           leaf.style.transform = "rotateY(0deg)";
           leaf.hidden = false;
           void leaf.offsetWidth;
           leaf.style.transition = "";
           leaf.style.transform = `rotateY(${dir > 0 ? -180 : 180}deg)`;
+          if (shuts) {
+            leaf.style.transition = "transform 1s cubic-bezier(.55, .05, .25, 1), opacity .35s ease .65s";
+            l.style.transition = "opacity .35s ease .65s";
+            leaf.style.opacity = "0"; l.style.opacity = "0";
+          }
           book.classList.remove("solo");
           book.style.transform = alone(to) ? "translateX(-25%)" : "";
         }

@@ -465,9 +465,9 @@ body.is-gallery main { padding: 0; }
 .gx-flip { position: relative; min-height: 100svh; padding: 56px 12px 40px; text-align: center; color: #f4efe6; }
 .gx-flip h1 { font-size: clamp(36px, 4.6vw, 56px); line-height: 1.1; margin: 0 0 28px; }
 .gx-flip .stage { display: flex; align-items: center; justify-content: center; gap: 14px; }
-.gx-flip .book { position: relative; flex: 1; max-width: min(1400px, (100svh - 190px) * 2); aspect-ratio: 2 / 1; perspective: 2600px; outline: none; cursor: pointer; filter: drop-shadow(0 24px 30px rgb(0 0 0 / .55)); transition: transform 1s cubic-bezier(.55, .05, .25, 1); }
+.gx-flip .book { position: relative; flex: 1; max-width: min(1400px, (100svh - 190px) * var(--w, 2)); aspect-ratio: var(--spread, 2 / 1); perspective: 2600px; outline: none; cursor: pointer; filter: drop-shadow(0 24px 30px rgb(0 0 0 / .55)); transition: transform 1s cubic-bezier(.55, .05, .25, 1); }
 .gx-flip .book.solo::after { display: none; }
-.gx-flip .book.one { background: #f4f0e8; aspect-ratio: 1 / 1; max-width: min(100%, 100svh - 230px); perspective: 1800px; }
+.gx-flip .book.one { background: #f4f0e8; aspect-ratio: var(--one, 1 / 1); max-width: min(100%, (100svh - 230px) * var(--onew, 1)); perspective: 1800px; }
 .gx-flip .pg, .gx-flip .face { position: absolute; top: 0; height: 100%; background-size: 200% 100%; background-repeat: no-repeat; background-color: #f4f0e8; }
 .gx-flip .pg { width: 50%; }
 .gx-flip .pg.l { left: 0; }
@@ -539,3 +539,8 @@ body.is-gallery main { padding: 0; }
   .gx-leaf .face .gx-page img { transition: none; will-change: auto; }
   .gx-binder .gx-pages > .gx-spread { backface-visibility: hidden; }
 }
+
+/* the shelf of books: two covers side by side */
+.gx-shelf nav { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 760px); }
+.gx-shelf .gx-square img { max-width: 100%; max-height: 100%; border-radius: 3px; box-shadow: 0 16px 36px rgb(0 0 0 / .5); filter: none; }
+@media (max-width: 700px) and (orientation: portrait) { .gx-shelf nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
